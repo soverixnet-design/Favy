@@ -19,7 +19,14 @@ app.use((req, res, next) => {
   next();
 });
 app.use(express.static('public'));
-app.get('/healthz', (_req, res) => res.json({ ok: true, service: 'shakil-m-game-voice' }));
+const livekitConfigured = ['LIVEKIT_URL', 'LIVEKIT_API_KEY', 'LIVEKIT_API_SECRET']
+  .every((key) => Boolean(process.env[key]?.trim()));
+
+app.get('/healthz', (_req, res) => res.status(livekitConfigured ? 200 : 503).json({
+  ok: livekitConfigured,
+  service: 'favy-voice',
+  livekitConfigured
+}));
 
 const rooms = new Map();
 let nextRoomId = 1;
@@ -53,7 +60,7 @@ app.get('/token', async (req, res) => {
   if (!socket || String(socket.data.room) !== String(room)) {
     return res.status(403).json({ error: 'not in room' });
   }
-  if (!process.env.LIVEKIT_URL || !process.env.LIVEKIT_API_KEY || !process.env.LIVEKIT_API_SECRET) {
+  if (!livekitConfigured) {
     return res.status(503).json({ error: 'LiveKit is not configured' });
   }
   try {
