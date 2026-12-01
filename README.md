@@ -1,4 +1,4 @@
-# SHAKIL m game
+# Favy
 
 নতুন homepage হলো দেওয়া `shakil_x5f_game_x5f_voice_x5f_party.html`-এর design shell—পুরনো homepage layout সরিয়ে `index.html`-এ সেটি রাখা হয়েছে। `assets/shakil-bridge.js` এই shell-এর ভেতরে কার্যকর Games, Voice Rooms, Login/Profile, Wallet, Ranking এবং policy controls বসায়। সাধারণ ইউজার স্ক্রিনে admin panel দেখানো হয় না।
 

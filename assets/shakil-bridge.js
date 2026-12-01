@@ -1,4 +1,4 @@
-/* SHAKIL m game integration layer
+/* Favy integration layer
  * Keeps the supplied React party design as the visual shell while wiring the
  * real local games, Firebase login/profile, virtual wallet, ranking and the
  * Socket.IO/LiveKit voice-room backend into it.
@@ -285,7 +285,7 @@
     var cards = GAME_META.map(function (g) {
       return '<button class="sb-game" data-game="' + g.id + '"><img src="' + g.logo + '" alt="' + esc(g.name) + ' logo"><b>' + esc(g.name) + '</b><small>' + esc(g.type) + ' · Tap to play</small></button>';
     }).join('');
-    var view = panel('🎮 SHAKIL m game', '<p class="sb-muted">গেমগুলো এখন শুধু Games button বা room-এর ভেতর থেকে খুলবে। সব game ও gift একই virtual wallet balance ব্যবহার করে।</p><div class="sb-grid">' + cards + '</div>', options);
+    var view = panel('🎮 Favy', '<p class="sb-muted">গেমগুলো এখন শুধু Games button বা room-এর ভেতর থেকে খুলবে। সব game ও gift একই virtual wallet balance ব্যবহার করে।</p><div class="sb-grid">' + cards + '</div>', options);
     $all('[data-game]', view).forEach(function (b) { b.addEventListener('click', function () { launchGame(b.dataset.game); }); });
   }
   function recordGame(next) {
@@ -327,7 +327,7 @@
     if (currentRoom) renderRoomView(currentRoom); else giftPanel(options);
   }
   function showLogin() {
-    var view = panel('🔐 SHAKIL m game login', '<div class="sb-card"><p class="sb-muted">লগইন করলে প্রোফাইল, গেম স্ট্যাটস, wallet ও ranking অন্য ডিভাইসেও সিঙ্ক হবে।</p><input class="sb-input" id="sb-email" type="email" placeholder="ইমেইল"><br><br><input class="sb-input" id="sb-pass" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)"><br><br><input class="sb-input" id="sb-name" placeholder="নতুন অ্যাকাউন্টের নাম (ঐচ্ছিক)"><p class="sb-muted" id="sb-auth-msg"></p><div class="sb-row"><button class="sb-btn" data-login>লগইন</button><button class="sb-btn cyan" data-register>রেজিস্টার</button></div></div>');
+    var view = panel('🔐 Favy login', '<div class="sb-card"><p class="sb-muted">লগইন করলে প্রোফাইল, গেম স্ট্যাটস, wallet ও ranking অন্য ডিভাইসেও সিঙ্ক হবে।</p><input class="sb-input" id="sb-email" type="email" placeholder="ইমেইল"><br><br><input class="sb-input" id="sb-pass" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)"><br><br><input class="sb-input" id="sb-name" placeholder="নতুন অ্যাকাউন্টের নাম (ঐচ্ছিক)"><p class="sb-muted" id="sb-auth-msg"></p><div class="sb-row"><button class="sb-btn" data-login>লগইন</button><button class="sb-btn cyan" data-register>রেজিস্টার</button></div></div>');
     var msg = function (t) { var e = $('#sb-auth-msg', view); if (e) e.textContent = t; };
     $('[data-login]', view).addEventListener('click', function () { loginIn($('#sb-email', view).value.trim(), $('#sb-pass', view).value, msg); });
     $('[data-register]', view).addEventListener('click', function () { loginUp($('#sb-email', view).value.trim(), $('#sb-pass', view).value, $('#sb-name', view).value.trim(), msg); });
@@ -357,7 +357,7 @@
     state.history.unshift('📝 Virtual coin request: ' + fmt(amount)); state.history = state.history.slice(0, 40); saveState(); notice('Request ledger-এ যোগ হয়েছে'); walletPanel();
   }
   function policyPanel() {
-    panel('📜 SHAKIL m game policy', '<div class="sb-card"><b>🏢 Agency Policy</b><p class="sb-muted">অনুমোদিত representative শুধু support পরিচালনা করবেন; password বা ব্যক্তিগত তথ্য চাইবেন না; off-platform প্রতারণা নিষিদ্ধ।</p></div><div class="sb-card"><b>🛡️ Admin Policy</b><p class="sb-muted">Admin access public UI-তে নেই। Role change, balance audit, ban ও policy edit server-side audit log দিয়ে করতে হবে।</p></div><div class="sb-card"><b>🇧🇩 BD Policy</b><p class="sb-muted">স্থানীয় আইন ও platform policy মানতে হবে। এই প্ল্যাটফর্মের coins virtual-only; টাকা জমা, বাজি, নগদ বিক্রি বা cash-out নেই।</p></div>');
+    panel('📜 Favy policy', '<div class="sb-card"><b>🏢 Agency Policy</b><p class="sb-muted">অনুমোদিত representative শুধু support পরিচালনা করবেন; password বা ব্যক্তিগত তথ্য চাইবেন না; off-platform প্রতারণা নিষিদ্ধ।</p></div><div class="sb-card"><b>🛡️ Admin Policy</b><p class="sb-muted">Admin access public UI-তে নেই। Role change, balance audit, ban ও policy edit server-side audit log দিয়ে করতে হবে।</p></div><div class="sb-card"><b>🇧🇩 BD Policy</b><p class="sb-muted">স্থানীয় আইন ও platform policy মানতে হবে। এই প্ল্যাটফর্মের coins virtual-only; টাকা জমা, বাজি, নগদ বিক্রি বা cash-out নেই।</p></div>');
   }
 
   function configuredSocketUrl() {

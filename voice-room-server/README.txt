@@ -1,4 +1,4 @@
-SHAKIL m game — voice-room backend
+Favy — voice-room backend
 
 এই ফোল্ডারটি Socket.IO + LiveKit backend। GitHub Pages-এ শুধু `index.html` থাকে; এই server আলাদা Node service হিসেবে চালাতে হবে।
 
