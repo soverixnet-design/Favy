@@ -198,4 +198,5 @@ io.on('connection', (socket) => {
 });
 
 const port = Number(process.env.PORT) || 3000;
-srv.listen(port, () => console.log(`voice room listening on ${port}`));
+const host = process.env.HOST?.trim() || '0.0.0.0';
+srv.listen(port, host, () => console.log(`voice room listening on ${host}:${port}`));
