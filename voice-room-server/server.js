@@ -61,7 +61,7 @@ app.get('/token', async (req, res) => {
       identity: String(id),
       name: clean(name, 'user', 30)
     });
-    token.addGrant({ roomJoin: true, room: `r${room}`, canPublish: true, canSubscribe: true });
+    token.addGrant({ roomJoin: true, room: `favy-r${room}`, canPublish: true, canSubscribe: true });
     return res.json({ token: await token.toJwt(), url: process.env.LIVEKIT_URL });
   } catch {
     return res.status(500).json({ error: 'could not create voice token' });
